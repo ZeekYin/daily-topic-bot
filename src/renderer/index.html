@@ -8,6 +8,10 @@
         <meta name="color-scheme" content="light dark">
         <meta name="theme-color" content="#606E7A">
         <title>Stapxs QQ Lite</title>
+        <!-- daily-topic-bot 加的：这个网页只许连本机的 NapCat、看 QQ 的图片、嵌本机的群聊简报，别的地方一律连不上 -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://lib.stapxs.cn/download/stapxs-qq-lite/qq_emoji/ https://*.qq.com http://*.qq.com https://*.qq.com.cn http://*.qq.com.cn https://*.qpic.cn http://*.qpic.cn https://*.qlogo.cn http://*.qlogo.cn https://*.gtimg.cn http://*.gtimg.cn https://*.gtimg.com http://*.gtimg.com; media-src 'self' data: blob: https://*.qq.com http://*.qq.com https://*.qq.com.cn http://*.qq.com.cn https://*.qpic.cn http://*.qpic.cn https://*.qlogo.cn http://*.qlogo.cn https://*.gtimg.cn http://*.gtimg.cn https://*.gtimg.com http://*.gtimg.com; connect-src 'self' ws://127.0.0.1:* ws://localhost:* data: blob: https://*.qq.com http://*.qq.com https://*.qq.com.cn http://*.qq.com.cn https://*.qpic.cn http://*.qpic.cn https://*.qlogo.cn http://*.qlogo.cn https://*.gtimg.cn http://*.gtimg.cn https://*.gtimg.com http://*.gtimg.com; worker-src 'self' blob:; object-src 'none'; frame-src http://127.0.0.1:* http://localhost:*; base-uri 'self'; form-action 'self'">
+        <!-- daily-topic-bot 加的：左边栏的「简报」按钮，见 public/brief.js -->
+        <script src="/brief.js?v=2026121702" defer></script>
     </head>
 
     <body>

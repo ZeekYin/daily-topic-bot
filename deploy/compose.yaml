@@ -1,0 +1,36 @@
+# daily-topic-bot：NapCat（登你的 QQ 号）+ 网页版 QQ。群聊简报本身直接在电脑上跑，见仓库首页的 README。
+# 启动：在这个文件夹里 docker compose up -d
+# 扫码登录：打开 http://127.0.0.1:6099（NapCat 网页后台）
+services:
+  napcat:
+    image: ${NAPCAT_IMAGE:?先在 deploy/.env 里写上 NapCat 的镜像}   # NapCat 官方仓库 2026-11 已清空，用你能拿到的版本；作者在 4.18.42 上测过
+    container_name: napcat
+    hostname: ${NAPCAT_HOSTNAME:-dtb-napcat}        # 固定主机名和网卡地址：重建容器后 QQ 还当它是同一台设备，不用重新扫码
+    mac_address: ${NAPCAT_MAC:-02:42:ac:11:00:42}
+    restart: unless-stopped
+    environment:
+      - ACCOUNT=${NAPCAT_ACCOUNT:-}                 # 登录成功后把 QQ 号写进 deploy/.env，以后重启就不用再扫码
+    ports:
+      - "127.0.0.1:6099:6099"   # NapCat 网页后台，只对本机
+      - "127.0.0.1:3000:3000"   # 群聊简报拉消息用的 HTTP 接口，只对本机，要 token
+      - "127.0.0.1:3001:3001"   # 收推送、网页版 QQ 用的 WebSocket 接口，只对本机，要 token
+    volumes:
+      - ./napcat-data:/app/data                    # NapCat 的配置、日志、二维码（路径照作者用的镜像写的，别的镜像可能不一样）
+      - qq:/root/.config/QQ                        # QQ 的登录状态和消息库
+    mem_limit: 1536m
+
+  # 网页版 QQ（本仓库里的 Stapxs QQ Lite，先在仓库根目录 yarn build 出 dist/）：http://127.0.0.1:8081
+  qq-lite:
+    image: busybox:1.36
+    container_name: qq-lite
+    restart: unless-stopped
+    command: httpd -f -p 8080 -h /www
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ../dist:/www:ro
+    read_only: true
+    mem_limit: 32m
+
+volumes:
+  qq:

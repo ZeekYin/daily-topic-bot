@@ -20,3 +20,14 @@ notice_local.json
 .npmrc
 *.log*
 logs/**
+
+# daily-topic-bot：聊天记录、备份、密钥和个人设置都不进 git
+/secrets/
+/备份/
+/brief/data/
+/brief/设置.json
+/brief/口味.txt
+/brief/.lock
+__pycache__/
+/deploy/.env
+/deploy/napcat-data/
